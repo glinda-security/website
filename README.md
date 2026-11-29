@@ -31,6 +31,10 @@ Plain HTML, CSS and JavaScript, no build step and no dependencies. Open `index.h
 
 The Glinda page links to the two engine pages, and each engine page links to its own repository on GitHub.
 
+## Checks and changes
+
+The `main` branch is protected: no force pushes, and every change goes through a pull request. The `ci` workflow runs `tools/check_site.py` on each pull request. It fails when a page loses a local link, references Google Fonts, loses its title, description or share image, or when the share image is not 1200x630 and under 300 KB. Run it yourself with `python3 tools/check_site.py`.
+
 ## About the demos
 
 Everything shown is a **demonstration of the concept**. The terminal, the report, the slides, the Toto discovery run and route map, and the Dorothy terminal output use made-up data for `example.com`, and each says so. Nothing is scanned and no request leaves the pages. The products do not exist yet, and the pages say so.
