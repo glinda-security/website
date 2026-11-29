@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dorothy: evidence, not verdicts</title>
+  <meta name="description" content="Dorothy is an early concept for an open source engine that runs web app checks from the terminal and keeps the evidence. It makes no verdicts: Glinda reviews the evidence with AI, and you confirm.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://glinda.dev/dorothy/">
+  <meta property="og:title" content="Dorothy: evidence, not verdicts">
+  <meta property="og:description" content="An early concept for an open source engine that runs web app checks from the terminal and keeps the evidence.">
+  <link rel="icon" href="data:,">
+  <script>document.documentElement.classList.add('js');window.setTimeout(function(){if(!window.__ready){document.documentElement.classList.remove('js');}},6000);</script>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <p class="mark"><a href="../index.html" aria-label="Glinda, the platform">Glinda</a><span aria-hidden="true">/</span><span class="mark__page" aria-current="page">Dorothy</span></p>
+      <nav class="nav__links" aria-label="The Glinda family">
+        <a href="../toto/index.html">Toto</a>
+        <a href="https://github.com/glinda-security/dorothy">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band--hero hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title">Evidence, not verdicts.</h1>
+          <p class="lead">Dorothy is an early concept: checks you run in the terminal.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/glinda-security/dorothy">Follow on GitHub</a>
+            <a class="btn" href="mailto:contato@glinda.dev?subject=My%20use%20case%20for%20Dorothy">Share your use case</a>
+          </div>
+        </div>
+        <div class="hero__term">
+          <div class="term" data-term data-slot="run" data-kind="product" data-alt="A simulated Dorothy run: each check prints what it saw and a reference to the evidence, and no verdict" role="group" aria-label="A simulated run on example.com">
+            <div class="term__bar">
+              <p class="term__title">Simulated run on example.com</p>
+              <div class="term__ctl">
+                <button class="btn btn--sm" type="button" data-term-toggle>Pause</button>
+                <button class="btn btn--sm" type="button" data-term-replay>Replay</button>
+              </div>
+            </div>
+            <div class="term__out" data-term-out tabindex="0" role="region" aria-label="Output of the simulated run"><span class="t-line t-cmd">$ dorothy run --routes routes.json --read-only</span><span class="t-line t-gap"></span><span class="t-line">routes  12 read, 11 in scope, 1 skipped</span><span class="t-line t-gap"></span><span class="t-line t-obs t-head"><span>check</span><span>route</span><span>seen</span><span>evidence</span></span><span class="t-line t-obs"><span>headers</span><span>/login</span><span>no content-security-policy</span><span>ev-001</span></span><span class="t-line t-obs"><span>cookies</span><span>/login</span><span>cookie lacks Secure flag</span><span>ev-002</span></span><span class="t-line t-obs"><span>client-code</span><span>/assets/app.js</span><span>key-like string in script</span><span>ev-003</span></span><span class="t-line t-obs"><span>files</span><span>/.env</span><span>404, nothing served</span><span>ev-004</span></span><span class="t-line t-obs"><span>files</span><span>/robots.txt</span><span>200, 3 paths listed</span><span>ev-005</span></span><span class="t-line t-obs"><span>files</span><span>/api/health</span><span>200, JSON, two fields</span><span>ev-006</span></span><span class="t-line t-obs"><span>tech</span><span>/assets/app.js</span><span>framework named in a comment</span><span>ev-007</span></span><span class="t-line t-obs"><span>tls</span><span>example.com</span><span>certificate valid, 41 days</span><span>ev-008</span></span><span class="t-line t-obs"><span>headers</span><span>/dashboard</span><span>x-frame-options present</span><span>ev-009</span></span><span class="t-line t-obs"><span>cookies</span><span>/dashboard</span><span>SameSite not set</span><span>ev-010</span></span><span class="t-line t-gap"></span><span class="t-line">done  10 observations saved to ./evidence</span><span class="t-line">verdicts  none. dorothy send hands the evidence to Glinda.</span></div>
+          </div>
+          <p class="note">A sketch of the idea. Nothing is scanned.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--stages" id="stages" aria-labelledby="stages-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="stages-title">How a Dorothy run goes</h2>
+        <div class="steps-grid" data-steps>
+          <article class="step" data-step>
+            <div class="step__text"><div class="step__body">
+              <h3>Take the routes.</h3>
+              <p>From Toto or a file. Routes you did not authorize are skipped.</p>
+            </div></div>
+            <div class="step__card" data-card>
+              <div class="term term--big" data-slot="scope" data-kind="product" data-alt="Which routes are in scope and which are skipped, matching the counts of the run" role="group" aria-label="Simulated scope check for example.com"><div class="term__out term__out--fit"><span class="t-line t-cmd">$ dorothy scope --routes routes.json</span><span class="t-line">example.com/                in scope</span><span class="t-line">example.com/dashboard       in scope</span><span class="t-line">example.com/assets/app.js   in scope</span><span class="t-line">…8 more                   in scope</span><span class="t-line">cdn.example.net/app.js      skipped, not authorized</span><span class="t-line t-gap"></span><span class="t-line">11 in scope, 1 skipped</span></div></div>
+            </div>
+          </article>
+
+          <article class="step" data-step>
+            <div class="step__text"><div class="step__body">
+              <h3>Every check only reads.</h3>
+              <p>Nothing is changed or deleted.</p>
+            </div></div>
+            <div class="step__card" data-card>
+              <div class="term term--big" data-slot="checks" data-kind="product" data-alt="The checks Dorothy runs, each passive or read-only, and one check explained down to the evidence file it saves" role="group" aria-label="The checks, and the one check explained"><div class="term__out term__out--fit"><span class="t-line t-cmd">$ dorothy checks</span><span class="t-line">headers      passive     security headers</span><span class="t-line">cookies      passive     cookie flags</span><span class="t-line">tls          passive     certificate and protocol</span><span class="t-line">client-code  passive     key-like strings in scripts</span><span class="t-line">tech         passive     versions the app names</span><span class="t-line">files        read-only   paths such as /.env</span><span class="t-line t-gap"></span><span class="t-line t-cmd">$ dorothy checks client-code --explain</span><span class="t-line">reads    GET /assets/app.js</span><span class="t-line">matches  line 412, value hidden</span><span class="t-line">prints   ev-003  key-like string in script</span><span class="t-line">saves    ./evidence/ev-003.json</span></div></div>
+            </div>
+          </article>
+
+          <article class="step" data-step>
+            <div class="step__text"><div class="step__body">
+              <h3>Keep the evidence.</h3>
+              <p>Saved as JSON or SARIF, so a later run can compare.</p>
+            </div></div>
+            <div class="step__card" data-card>
+              <div class="term term--big" data-slot="diff" data-kind="product" data-alt="Two runs compared line by line" role="group" aria-label="Simulated comparison of two runs"><div class="term__out term__out--fit"><span class="t-line t-cmd">$ ls evidence</span><span class="t-line">ev-001.json  ev-002.json  ev-003.json … ev-010.json</span><span class="t-line t-gap"></span><span class="t-line t-cmd">$ dorothy diff run-1 run-2</span><span class="t-line">/login</span><span class="t-line">-  content-security-policy: (absent)</span><span class="t-line">+  content-security-policy: default-src 'self'</span><span class="t-line t-gap"></span><span class="t-line">1 change. Dorothy does not say why.</span></div></div>
+            </div>
+          </article>
+          <div class="step__rail" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--handoff" id="handoff" aria-labelledby="handoff-title">
+      <div class="container">
+        <h2 class="statement" id="handoff-title">Dorothy reports what it saw. Glinda reviews it. You confirm.</h2>
+        <div class="split">
+          <div class="split__pane split__pane--raw">
+            <p class="label">What Dorothy saves, a sketch of the format</p>
+            <pre class="term__out term__out--plain"><code><span class="t-line t-cmd">$ cat evidence/ev-003.json</span><span class="t-line">{ "id": "ev-003",</span><span class="t-line">  "check": "client-code",</span><span class="t-line">  "route": "/assets/app.js",</span><span class="t-line">  "seen": "key-like string in script",</span><span class="t-line">  "line": 412,</span><span class="t-line">  "value": "(hidden)" }</span></code></pre>
+          </div>
+          <div class="split__pane split__pane--glinda" data-slot="glinda-view" data-kind="product" data-alt="The same observation as Glinda shows it: a priority, a confirmation, and an explanation in plain words">
+            <p class="label">What Glinda adds</p>
+            <p class="split__title">Possible secret key in a public script</p>
+            <div class="heat"><span class="heat__bar" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b></span><span>High priority</span></div>
+            <ul class="split__list">
+              <li>AI review: looks real from its prefix and length. The value never left your machine.</li>
+              <li>If it is real, it opens a paid service.</li>
+              <li>Move it to the server and replace it.</li>
+              <li>Confirmed by you: not yet.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">Made-up example for example.com.</p>
+        <nav class="family" aria-label="The Glinda family">
+          <ol>
+            <li><a href="../toto/index.html"><b>Toto</b><span>Hands over the routes</span></a></li>
+            <li class="is-current" aria-current="page"><b>Dorothy</b><span>Runs the checks</span><small>You are here</small></li>
+            <li><a href="../index.html"><b>Glinda</b><span>Reviews, ranks, explains. You confirm.</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="band band--limits" id="limits" aria-labelledby="limits-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="limits-title">What Dorothy will not do.</h2>
+        </div>
+        <div class="panels panels--limits">
+          <article class="panel"><h3>No verdicts.</h3><p>It does not rank, confirm or call anything dangerous. Glinda’s AI review and you do that.</p></article>
+          <article class="panel"><h3>No secrets sent.</h3><p>Values are redacted on your machine first.</p></article>
+          <article class="panel"><h3>No destructive tests.</h3><p>Only passive and read-only checks. Nothing is changed.</p></article>
+          <article class="panel"><h3>No evasion.</h3><p>It does not try to get around a target’s protections.</p></article>
+          <article class="panel"><h3>No audit claims.</h3><p>Automated checks do not replace a professional audit.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--stand" id="stand" aria-labelledby="stand-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="stand-title">Where it stands.</h2>
+          <p class="lead">A plan. It can change.</p>
+        </div>
+        <ul class="stand">
+          <li><h3>Today</h3><p>Concept only. Code is not released.</p></li>
+          <li><h3>Next</h3><p>Passive checks, JSON and SARIF output, run diffs.</p></li>
+          <li><h3>Later</h3><p>Sending to Glinda, and more checks.</p></li>
+        </ul>
+        <p class="note">Code contributions are not open yet. <a class="link" href="https://github.com/glinda-security/dorothy/issues/new/choose">Issues and ideas are welcome.</a></p>
+      </div>
+    </section>
+
+    <section class="band band--close" id="join" aria-labelledby="join-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="join-title">Read the code, or tell us what to check.</h2>
+        </div>
+        <ul class="ways">
+          <li>
+            <h3>Read the code.</h3>
+            <p>It will be open source under AGPL-3.0.</p>
+            <a class="btn btn--primary" href="https://github.com/glinda-security/dorothy">Follow on GitHub</a>
+          </li>
+          <li>
+            <h3>Say what you would check.</h3>
+            <p>A few lines are enough.</p>
+            <a class="link" href="mailto:contato@glinda.dev?subject=My%20use%20case%20for%20Dorothy">Write to us</a>
+          </li>
+          <li>
+            <h3>Report a security problem.</h3>
+            <p>Found one in Dorothy? Tell us privately.</p>
+            <a class="link" href="https://github.com/glinda-security/.github/blob/main/SECURITY.md">Read the policy</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mast">
+    <div class="container">
+      <p class="mast__word" aria-hidden="true">Dorothy</p>
+      <nav aria-label="Footer">
+        <ul class="mast__links">
+          <li><a href="https://github.com/glinda-security/dorothy">GitHub</a></li>
+          <li><a href="../index.html">Glinda</a></li>
+          <li><a href="../toto/index.html">Toto</a></li>
+          <li><a href="https://github.com/glinda-security/.github/blob/main/SECURITY.md">Security policy</a></li>
+          <li><a href="mailto:contato@glinda.dev">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mast__legal">
+        <p>Early concept. Licensed under AGPL-3.0. Not a replacement for an audit.</p>
+        <p>Copyright 2026 vitinh0z. Not affiliated with Elastic’s Dorothy, a detection-testing tool for Okta.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+  document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="dorothy.js" defer></script>
+</body>
+</html>

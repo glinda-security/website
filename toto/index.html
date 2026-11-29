@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toto: map your routes, cheapest source first</title>
+  <meta name="description" content="Toto is an early concept for an open source engine that maps the routes and endpoints a web app exposes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://glinda.dev/toto/">
+  <meta property="og:title" content="Toto: map your routes, cheapest source first">
+  <meta property="og:description" content="An early concept for an open source engine that maps the routes and endpoints a web app exposes.">
+  <link rel="icon" href="data:,">
+  <script>document.documentElement.classList.add('js');window.setTimeout(function(){if(!window.__ready){document.documentElement.classList.remove('js');}},6000);</script>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <p class="mark"><a href="../index.html" aria-label="Glinda, the platform">Glinda</a><span aria-hidden="true">/</span><span class="mark__page" aria-current="page">Toto</span></p>
+      <nav class="nav__links" aria-label="The Glinda family">
+        <a href="../dorothy/index.html">Dorothy</a>
+        <a href="https://github.com/glinda-security/toto">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band--hero hero" aria-labelledby="hero-title">
+      <canvas class="field" data-field aria-hidden="true"></canvas>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 id="hero-title">Map your routes, cheapest source first.</h1>
+          <p class="lead">Toto is an early concept that finds what your app exposes.</p>
+        </div>
+        <div class="hero__tree" data-tree aria-hidden="true"></div>
+        <div class="hero__actions">
+          <a class="key key--primary" href="https://github.com/glinda-security/toto">Follow on GitHub</a>
+          <a class="key" href="mailto:contato@glinda.dev?subject=My%20use%20case%20for%20Toto">Share your use case</a>
+        </div>
+        <div class="run" data-run data-slot="run" data-kind="product" data-alt="A discovery run: the sources read in order and the routes each one found" role="group" aria-label="A simulated discovery run on example.com">
+          <p class="run__meta">Simulated run on example.com</p>
+          <ol class="run__list">
+            <li data-src="0"><span><i data-m="0" aria-hidden="true">=</i>Sitemap, robots</span><span class="run__n">4 routes</span></li>
+            <li data-src="1"><span><i data-m="1" aria-hidden="true">-</i>Links and forms</span><span class="run__n">4 routes</span></li>
+            <li data-src="2"><span><i data-m="2" aria-hidden="true">+</i>Scripts</span><span class="run__n">3 routes</span></li>
+            <li data-src="3"><span><i data-m="3" aria-hidden="true">#</i>Source maps</span><span class="run__n">1 route</span></li>
+            <li class="run__off"><span>Wordlist</span><span class="run__n">Off</span></li>
+          </ol>
+          <p class="run__total"><span class="run__figure num" data-total>12</span><span>routes found</span></p>
+          <div class="run__bar">
+            <button class="key key--sm" type="button" data-run-toggle>Pause</button>
+            <button class="key key--sm" type="button" data-run-replay>Replay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--sources" id="sources" aria-labelledby="sources-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="sources-title">Cheapest sources first.</h2>
+          <p class="lead">Toto reads what the app already hands out before it guesses.</p>
+        </div>
+        <ol class="ruler">
+          <li><span class="ruler__src"><i data-m="0" aria-hidden="true">=</i><code>sitemap.xml</code>, <code>robots.txt</code></span><span class="ruler__gives">Paths listed on purpose.</span><span class="ruler__cost">One request each</span></li>
+          <li><span class="ruler__src"><i data-m="1" aria-hidden="true">-</i>Links and forms</span><span class="ruler__gives">Pages the HTML points to.</span><span class="ruler__cost">Already fetched</span></li>
+          <li><span class="ruler__src"><i data-m="2" aria-hidden="true">+</i>JavaScript bundles</span><span class="ruler__gives">Routes named in the code.</span><span class="ruler__cost">A few files</span></li>
+          <li><span class="ruler__src"><i data-m="3" aria-hidden="true">#</i>Source maps</span><span class="ruler__gives">Original names, if public.</span><span class="ruler__cost">Only if published</span></li>
+          <li><span class="ruler__src"><i data-m="x" aria-hidden="true">.</i>Wordlist probing</span><span class="ruler__gives">Guesses, filtered by response.</span><span class="ruler__cost">Optional, last</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band band--soft" id="soft-404" aria-labelledby="soft-title">
+      <div class="container soft">
+        <div class="soft__head">
+          <h2 id="soft-title">A 200 is not a page.</h2>
+          <p class="lead">Single-page apps answer every guess with the same shell.</p>
+          <div class="tray" role="group" aria-label="Show the result of the guesses">
+            <button class="key key--sm" type="button" data-mode="naive" aria-pressed="false">Naive wordlist</button>
+            <button class="key key--sm" type="button" data-mode="diffed" aria-pressed="true">Response diffing</button>
+          </div>
+          <p class="soft__figure"><span class="figure num" data-found>2</span><span>found</span></p>
+        </div>
+        <div class="graphite soft__panel" data-soft data-mode="diffed">
+          <table class="guesses">
+            <caption>Made-up guesses for example.com</caption>
+            <thead><tr><th scope="col">Guess</th><th scope="col">Status</th><th scope="col">Body</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr data-kind="shell"><td>/admin</td><td>200</td><td>shell</td><td><span class="r-naive">found</span><span class="r-diffed">same as /</span></td></tr>
+              <tr data-kind="shell"><td>/backup</td><td>200</td><td>shell</td><td><span class="r-naive">found</span><span class="r-diffed">same as /</span></td></tr>
+              <tr data-kind="shell"><td>/config</td><td>200</td><td>shell</td><td><span class="r-naive">found</span><span class="r-diffed">same as /</span></td></tr>
+              <tr data-kind="real"><td>/api/health</td><td>200</td><td>json</td><td><span class="r-naive">found</span><span class="r-diffed">found</span></td></tr>
+              <tr data-kind="shell"><td>/test</td><td>200</td><td>shell</td><td><span class="r-naive">found</span><span class="r-diffed">same as /</span></td></tr>
+              <tr data-kind="real"><td>/login</td><td>200</td><td>page</td><td><span class="r-naive">found</span><span class="r-diffed">found</span></td></tr>
+              <tr data-kind="shell"><td>/old</td><td>200</td><td>shell</td><td><span class="r-naive">found</span><span class="r-diffed">same as /</span></td></tr>
+              <tr data-kind="shell"><td>/private</td><td>200</td><td>shell</td><td><span class="r-naive">found</span><span class="r-diffed">same as /</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--map" id="map" aria-labelledby="map-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="map-title">Twelve routes, each with its source.</h2>
+          <p class="lead">Every route, and the source that found it.</p>
+        </div>
+        <div class="tray" role="group" aria-label="Highlight a source">
+          <button class="key key--sm" type="button" data-source="all" aria-pressed="true">All</button>
+          <button class="key key--sm" type="button" data-source="sitemap" aria-pressed="false"><i data-m="0" aria-hidden="true">=</i>Sitemap</button>
+          <button class="key key--sm" type="button" data-source="links" aria-pressed="false"><i data-m="1" aria-hidden="true">-</i>Links</button>
+          <button class="key key--sm" type="button" data-source="scripts" aria-pressed="false"><i data-m="2" aria-hidden="true">+</i>Scripts</button>
+          <button class="key key--sm" type="button" data-source="maps" aria-pressed="false"><i data-m="3" aria-hidden="true">#</i>Source maps</button>
+        </div>
+        <figure class="map" data-map>
+          <svg viewBox="0 0 1100 470" role="group" aria-label="Route map of example.com, made-up routes"><g class="draw"><path class="edge" data-src="sitemap" d="M120 235 H225 V30 H330"/><path class="edge" data-src="sitemap" d="M120 235 H225 V78 H330"/><path class="edge" data-src="links" d="M120 235 H225 V126 H330"/><path class="edge" data-src="sitemap" d="M120 235 H225 V174 H330"/><path class="edge" data-src="links" d="M120 235 H225 V222 H330"/><path class="edge" data-src="links" d="M120 235 H225 V270 H330"/><path class="edge" data-src="prefix" d="M120 235 H225 V350 H330"/><path class="edge" data-src="prefix" d="M120 235 H225 V440 H330"/><path class="edge" data-src="links" d="M500 174 H650 V174 H800"/><path class="edge" data-src="scripts" d="M500 350 H650 V310 H800"/><path class="edge" data-src="scripts" d="M500 350 H650 V350 H800"/><path class="edge" data-src="scripts" d="M500 350 H650 V390 H800"/><path class="edge" data-src="maps" d="M500 440 H650 V440 H800"/></g><g class="node node--root" data-route="/" data-src="sitemap" tabindex="0" role="img" aria-label="/, found by sitemap.xml or robots.txt"><rect x="24" y="219" width="96" height="32" rx="4"/><text x="36" y="240">/</text></g><g class="node" data-route="/pricing" data-src="sitemap" tabindex="0" role="img" aria-label="/pricing, found by sitemap.xml or robots.txt"><rect x="330" y="14" width="170" height="32" rx="4"/><text x="342" y="35">/pricing</text></g><g class="node" data-route="/login" data-src="sitemap" tabindex="0" role="img" aria-label="/login, found by sitemap.xml or robots.txt"><rect x="330" y="62" width="170" height="32" rx="4"/><text x="342" y="83">/login</text></g><g class="node" data-route="/signup" data-src="links" tabindex="0" role="img" aria-label="/signup, found by links and forms"><rect x="330" y="110" width="170" height="32" rx="4"/><text x="342" y="131">/signup</text></g><g class="node" data-route="/blog" data-src="sitemap" tabindex="0" role="img" aria-label="/blog, found by sitemap.xml or robots.txt"><rect x="330" y="158" width="170" height="32" rx="4"/><text x="342" y="179">/blog</text></g><g class="node" data-route="/dashboard" data-src="links" tabindex="0" role="img" aria-label="/dashboard, found by links and forms"><rect x="330" y="206" width="170" height="32" rx="4"/><text x="342" y="227">/dashboard</text></g><g class="node" data-route="/settings" data-src="links" tabindex="0" role="img" aria-label="/settings, found by links and forms"><rect x="330" y="254" width="170" height="32" rx="4"/><text x="342" y="275">/settings</text></g><g class="node node--prefix" data-route="/api" data-src="prefix" tabindex="0" role="img" aria-label="/api, a path prefix"><rect x="330" y="334" width="170" height="32" rx="4"/><text x="342" y="355">/api</text></g><g class="node node--prefix" data-route="/admin" data-src="prefix" tabindex="0" role="img" aria-label="/admin, a path prefix"><rect x="330" y="424" width="170" height="32" rx="4"/><text x="342" y="445">/admin</text></g><g class="node" data-route="/blog/launch" data-src="links" tabindex="0" role="img" aria-label="/blog/launch, found by links and forms"><rect x="800" y="158" width="190" height="32" rx="4"/><text x="812" y="179">/blog/launch</text></g><g class="node" data-route="/api/health" data-src="scripts" tabindex="0" role="img" aria-label="/api/health, found by a JavaScript bundle"><rect x="800" y="294" width="190" height="32" rx="4"/><text x="812" y="315">/api/health</text></g><g class="node" data-route="/api/users" data-src="scripts" tabindex="0" role="img" aria-label="/api/users, found by a JavaScript bundle"><rect x="800" y="334" width="190" height="32" rx="4"/><text x="812" y="355">/api/users</text></g><g class="node" data-route="/api/orders" data-src="scripts" tabindex="0" role="img" aria-label="/api/orders, found by a JavaScript bundle"><rect x="800" y="374" width="190" height="32" rx="4"/><text x="812" y="395">/api/orders</text></g><g class="node" data-route="/admin/export" data-src="maps" tabindex="0" role="img" aria-label="/admin/export, found by an exposed source map"><rect x="800" y="424" width="190" height="32" rx="4"/><text x="812" y="445">/admin/export</text></g></svg>
+          <figcaption class="map__read" data-read aria-live="polite">Made-up routes for example.com. Point at one to see what found it.</figcaption>
+        </figure>
+        <ul class="visually-hidden"><li>/, found by sitemap.xml or robots.txt</li><li>/pricing, found by sitemap.xml or robots.txt</li><li>/login, found by sitemap.xml or robots.txt</li><li>/signup, found by links and forms</li><li>/blog, found by sitemap.xml or robots.txt</li><li>/dashboard, found by links and forms</li><li>/settings, found by links and forms</li><li>/blog/launch, found by links and forms</li><li>/api/health, found by a JavaScript bundle</li><li>/api/users, found by a JavaScript bundle</li><li>/api/orders, found by a JavaScript bundle</li><li>/admin/export, found by an exposed source map</li></ul>
+      </div>
+    </section>
+
+    <section class="band band--handoff" id="handoff" aria-labelledby="handoff-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="handoff-title">What Toto hands to Dorothy.</h2>
+          <p class="lead">Routes, in the task format every Glinda engine shares.</p>
+        </div>
+        <div class="pairs" data-pairs>
+          <div class="pane">
+            <p class="pane__label">Toto result</p>
+            <ol class="pane__rows">
+              <li data-l="0" tabindex="0"><code>{ "route": "/login", "found_by": "sitemap" }</code></li>
+              <li data-l="1" tabindex="0"><code>{ "route": "/api/users", "found_by": "script" }</code></li>
+              <li data-l="2" tabindex="0"><code>{ "route": "/admin/export", "found_by": "map" }</code></li>
+              <li data-l="3" tabindex="0"><code>{ "route": "/blog/launch", "found_by": "link" }</code></li>
+            </ol>
+          </div>
+          <svg class="pairs__wires" data-wires aria-hidden="true" focusable="false"></svg>
+          <div class="pane">
+            <p class="pane__label">Dorothy queue</p>
+            <ol class="pane__rows">
+              <li data-r="0" data-from="1" tabindex="0"><code>/api/users</code><span>access rules</span></li>
+              <li data-r="1" data-from="2" tabindex="0"><code>/admin/export</code><span>exposure</span></li>
+              <li data-r="2" data-from="0" tabindex="0"><code>/login</code><span>headers, cookies</span></li>
+              <li data-r="3" data-from="3" tabindex="0"><code>/blog/launch</code><span>headers</span></li>
+            </ol>
+          </div>
+        </div>
+        <p class="note">Made-up records for example.com.</p>
+
+        <nav class="family" aria-label="The Glinda family">
+          <ol>
+            <li class="is-current" aria-current="page"><b>Toto</b><span>Discovers the routes</span><small>You are here</small></li>
+            <li><a href="../dorothy/index.html"><b>Dorothy</b><span>Runs the checks</span></a></li>
+            <li><a href="../index.html"><b>Glinda</b><span>Reviews, ranks, explains. You confirm.</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="band band--rules" id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="rules-title">What Toto will not do.</h2>
+        </div>
+        <table class="rules">
+          <caption class="visually-hidden">What Toto will not do</caption>
+          <tbody>
+            <tr><th scope="row">Leave the scope</th><td>Only authorized hosts and paths are touched.</td></tr>
+            <tr><th scope="row">Ignore limits</th><td>Limits are global, Retry-After is honored, and it backs off.</td></tr>
+            <tr><th scope="row">Hunt for capacity</th><td>It never seeks a server’s maximum or a way past rate limits.</td></tr>
+            <tr><th scope="row">Call a route a bug</th><td>A route that exists is an observation, not a finding.</td></tr>
+            <tr><th scope="row">Claim it found everything</th><td>A route not found may still exist.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="band band--stand" id="stand" aria-labelledby="stand-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="stand-title">Where it stands.</h2>
+        </div>
+        <ul class="stand">
+          <li><h3>Today</h3><p>A written concept and this page. Code is not released yet.</p></li>
+          <li><h3>Next</h3><p>Low-request discovery: sitemap, links, scripts, source maps.</p></li>
+          <li><h3>Later</h3><p>Optional wordlist probing and a shared output format.</p></li>
+        </ul>
+        <p class="note">Code contributions are not open yet. <a class="link" href="https://github.com/glinda-security/toto/issues/new/choose">Issues and ideas are welcome.</a></p>
+      </div>
+    </section>
+
+    <section class="band band--close" id="join" aria-labelledby="join-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="join-title">Read the code, or tell us what to map.</h2>
+        </div>
+        <ul class="ways">
+          <li>
+            <h3>Read the code.</h3>
+            <p>Open source under AGPL-3.0. Extended parts may live in Glinda.</p>
+            <a class="key key--primary" href="https://github.com/glinda-security/toto">Follow on GitHub</a>
+          </li>
+          <li>
+            <h3>Say what you would map.</h3>
+            <p>A few lines are enough.</p>
+            <a class="link" href="mailto:contato@glinda.dev?subject=My%20use%20case%20for%20Toto">Write to us</a>
+          </li>
+          <li>
+            <h3>Report a security problem.</h3>
+            <p>Found one in Toto? Tell us privately.</p>
+            <a class="link" href="https://github.com/glinda-security/.github/blob/main/SECURITY.md">Read the policy</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mast">
+    <div class="container">
+      <p class="mast__word" aria-hidden="true">Toto</p>
+      <nav aria-label="Footer">
+        <ul class="mast__links">
+          <li><a href="https://github.com/glinda-security/toto">GitHub</a></li>
+          <li><a href="../index.html">Glinda</a></li>
+          <li><a href="../dorothy/index.html">Dorothy</a></li>
+          <li><a href="https://github.com/glinda-security/.github/blob/main/SECURITY.md">Security policy</a></li>
+          <li><a href="mailto:contato@glinda.dev">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mast__legal">
+        <p>Early concept. Licensed under AGPL-3.0. Not a replacement for an audit.</p>
+        <p>Copyright 2026 vitinh0z.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+  document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script src="toto.js" defer></script>
+</body>
+</html>

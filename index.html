@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glinda: security findings, turned into decisions</title>
+  <meta name="description" content="Glinda is an early concept that turns the security findings of web apps built with AI into decisions, in plain language.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://glinda.dev/">
+  <meta property="og:title" content="Glinda: security findings, turned into decisions">
+  <meta property="og:description" content="An early concept that turns the security findings of web apps built with AI into decisions, in plain language.">
+  <link rel="icon" href="data:,">
+  <script>document.documentElement.classList.add('js');window.setTimeout(function(){if(!window.__ready){document.documentElement.classList.remove('js');}},6000);</script>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="wordmark" href="#top" aria-label="Glinda, back to the top">Glinda</a>
+      <button class="jump" type="button" popovertarget="jump-menu"><span>Jump to a section</span><kbd aria-hidden="true">/</kbd></button>
+      <a class="btn btn--ghost btn--sm" href="#join">Join in</a>
+      <nav class="jump-menu" id="jump-menu" popover aria-label="Sections">
+        <ul>
+          <li><a href="#parts">Run, send, decide</a></li>
+          <li><a href="#demo">See a run</a></li>
+          <li><a href="#findings">Seen, ranked, fixed</a></li>
+          <li><a href="#dashboard">A report you can act on</a></li>
+          <li><a href="#walkthrough">Walk through it</a></li>
+          <li><a href="#stand">Where it stands</a></li>
+          <li><a href="#principles">What it will not do</a></li>
+          <li><a href="#join">Tell us what you would act on</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band--hero hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text" data-stagger>
+          <h1 id="hero-title" class="split"><span class="line">Building got easy.</span> <span class="line">Securing it didn’t.</span></h1>
+          <p class="lead" data-reveal>Glinda is an early concept that turns security findings into decisions.</p>
+          <div class="hero__actions" data-reveal>
+            <a class="btn btn--primary" href="mailto:contato@glinda.dev?subject=My%20use%20case%20for%20Glinda">Share your use case</a>
+            <a class="btn btn--ghost" href="https://github.com/glinda-security">Follow on GitHub</a>
+          </div>
+        </div>
+        <figure class="shot shot--hero">
+          <div data-slot="finding" data-kind="product" data-alt="A finding report: a possible secret key in a public script, its priority on a heat scale, the evidence, an AI review and your decision">
+            <div class="ui">
+              <p class="ui__meta">Example report for example.com</p>
+              <div class="scale" role="img" aria-label="Priority: fix first">
+                <span class="scale__track" aria-hidden="true"></span>
+                <span class="scale__ends" aria-hidden="true"><span>Worth checking</span><span>Fix first</span></span>
+              </div>
+              <p class="ui__title">Possible secret key in a public script</p>
+              <p class="ui__text">If it is real, anyone who opens your site can read it and use it.</p>
+              <pre class="ui__code"><code>GET /assets/app.js  200 OK
+line 412: key-like string (value hidden)</code></pre>
+              <dl class="ui__facts">
+                <div><dt>Observed</dt><dd>Key-like string in /assets/app.js</dd></div>
+                <div><dt>AI review</dt><dd>Likely a live key. Not confirmed.</dd></div>
+                <div><dt>You</dt><dd class="ui__decide" data-decide><span data-decide-out role="status">Not decided yet.</span><span class="ui__btns"><button class="btn btn--ghost btn--sm" type="button" aria-pressed="false" data-say="Confirmed by you.">Confirm</button><button class="btn btn--ghost btn--sm" type="button" aria-pressed="false" data-say="Marked as not an issue.">Not an issue</button></span></dd></div>
+              </dl>
+            </div>
+          </div>
+          <figcaption>What was found</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band--parts" id="parts" aria-labelledby="parts-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="parts-title" class="split">Run in your terminal. Decide in Glinda.</h2>
+          <p class="lead" data-reveal>Both tools work alone. Sign in once to send their redacted evidence to Glinda.</p>
+        </div>
+        <ul class="rows" data-reveal>
+          <li class="row">
+            <h3>Toto</h3>
+            <p class="row__role">Discovers what your app exposes: pages, routes and endpoints.</p>
+            <div class="row__meta"><span>AGPL-3.0, not released yet.</span><a class="link" href="toto/index.html">About Toto</a></div>
+          </li>
+          <li class="row">
+            <h3>Dorothy</h3>
+            <p class="row__role">Runs the checks and keeps the evidence. It makes no verdicts.</p>
+            <div class="row__meta"><span>AGPL-3.0, not released yet.</span><a class="link" href="dorothy/index.html">About Dorothy</a></div>
+          </li>
+          <li class="row row--hub">
+            <h3>Glinda</h3>
+            <div>
+              <p class="row__role">A web service for people who build with AI: an AI review, then ranking, explanation and tracking.</p>
+              <p class="row__role row__role--sub">Secret values never leave your machine. You confirm every finding.</p>
+            </div>
+            <div class="row__meta"><span>Proprietary platform</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band--terminal" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <div class="head" data-stagger>
+          <h2 id="demo-title" class="split">See a run, start to finish.</h2>
+          <p class="lead" data-reveal>A simulation. Nothing runs and no request is sent.</p>
+        </div>
+        <div class="term" data-term data-reveal>
+          <ol class="term__phases" aria-label="Phases of the run">
+            <li data-phase="toto"><b>Toto</b> discovers</li>
+            <li data-phase="dorothy"><b>Dorothy</b> checks</li>
+            <li data-phase="glinda"><b>Glinda</b> reviews</li>
+          </ol>
+          <div class="term__screen">
+            <pre class="term__out" tabindex="0" aria-label="Simulated terminal output"><code data-term-out><span class="t-line t-cmd" data-phase="toto">$ toto map example.com --rate 2/s</span><span class="t-line" data-phase="toto">  6 routes found</span><span class="t-line t-cmd" data-phase="dorothy">$ dorothy check --read-only</span><span class="t-line" data-phase="dorothy">  key-like string in /assets/app.js</span><span class="t-line" data-phase="dorothy">  table readable without sign-in</span><span class="t-line" data-phase="dorothy">  cookie without Secure flag</span><span class="t-line t-cmd" data-phase="glinda">$ dorothy send</span><span class="t-line" data-phase="glinda">  sent 3, values removed. Review in Glinda.</span></code></pre>
+          </div>
+          <div class="term__bar">
+            <button class="btn btn--ghost btn--sm" type="button" data-term-toggle>Pause</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-term-replay>Replay</button>
+            <p class="term__note">Made-up output for example.com.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--stack" id="findings" aria-labelledby="findings-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="findings-title" class="split">Seen, ranked, fixed, checked again.</h2>
+        </div>
+        <div class="steps-grid" data-steps>
+          <article class="step" data-step>
+            <div class="step__text"><div class="step__body"><h3>Seen</h3><p>Every finding comes with the evidence behind it.</p></div></div>
+            <div class="step__card" data-card>
+              <figure class="shot">
+                <div data-slot="seen" data-kind="product" data-alt="A list of findings in the order they were found, not ranked yet">
+                  <div class="ui">
+                    <p class="ui__meta">Example report for example.com</p>
+                    <ul class="ui__list">
+                      <li><span class="prio prio--none"><span class="prio__bar" aria-hidden="true"></span>Found</span><span>Security header missing</span></li>
+                      <li><span class="prio prio--none"><span class="prio__bar" aria-hidden="true"></span>Found</span><span>Session cookie without Secure flag</span></li>
+                      <li><span class="prio prio--none"><span class="prio__bar" aria-hidden="true"></span>Found</span><span>Table open without sign-in</span></li>
+                      <li><span class="prio prio--none"><span class="prio__bar" aria-hidden="true"></span>Found</span><span>Secret key in a public script</span></li>
+                    </ul>
+                  </div>
+                </div>
+                <figcaption>What was found</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" data-step>
+            <div class="step__text"><div class="step__body"><h3>Ranked</h3><p>Each one is ranked, so you know what to fix first.</p></div></div>
+            <div class="step__card" data-card>
+              <figure class="shot">
+                <div data-slot="priorities" data-kind="product" data-alt="A list of findings ordered by priority, each marked fix first, fix soon or worth checking">
+                  <div class="ui">
+                    <p class="ui__meta">Example report for example.com</p>
+                    <ul class="ui__list">
+                      <li><span class="prio"><span class="prio__bar" aria-hidden="true"></span>Fix first</span><span>Secret key in a public script</span></li>
+                      <li><span class="prio"><span class="prio__bar" aria-hidden="true"></span>Fix first</span><span>Table open without sign-in</span></li>
+                      <li><span class="prio prio--soon"><span class="prio__bar" aria-hidden="true"></span>Fix soon</span><span>Session cookie without Secure flag</span></li>
+                      <li><span class="prio prio--check"><span class="prio__bar" aria-hidden="true"></span>Worth checking</span><span>Security header missing</span></li>
+                    </ul>
+                  </div>
+                </div>
+                <figcaption>What to fix first</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" data-step>
+            <div class="step__text"><div class="step__body"><h3>Fixed</h3><p>You get a ready prompt for your AI coding tool.</p></div></div>
+            <div class="step__card" data-card>
+              <figure class="shot">
+                <div data-slot="fix" data-kind="product" data-alt="A ready-to-paste prompt for an AI coding tool that fixes the finding">
+                  <div class="ui">
+                    <p class="ui__meta">Prompt for your AI coding tool</p>
+                    <pre class="ui__code" id="fix-prompt"><code>Move the secret key out of my frontend code into a server function, then show me how to rotate it.</code></pre>
+                    <div class="ui__actions">
+                      <button class="btn btn--ghost btn--sm" type="button" data-copy="#fix-prompt">Copy prompt</button>
+                      <p class="ui__help" aria-live="polite"></p>
+                    </div>
+                  </div>
+                </div>
+                <figcaption>How to fix it</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="step" data-step>
+            <div class="step__text"><div class="step__body"><h3>Checked again</h3><p>The next scan compares and shows what changed.</p></div></div>
+            <div class="step__card" data-card>
+              <figure class="shot">
+                <div data-slot="rescan" data-kind="product" data-alt="A second scan compared with the first: findings not seen this time, still present and new">
+                  <div class="ui">
+                    <p class="ui__meta">Second scan of example.com</p>
+                    <ul class="ui__list ui__list--states">
+                      <li><span>Secret key in a public script</span><span class="ui__state">Not seen this time</span></li>
+                      <li><span>Session cookie without Secure flag</span><span class="ui__state">Still present</span></li>
+                      <li><span>Source map published</span><span class="ui__state">New</span></li>
+                    </ul>
+                    <p class="ui__text">Not seen is not proof of a fix.</p>
+                  </div>
+                </div>
+                <figcaption>Whether it worked</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <div class="step__rail" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--dash" id="dashboard" aria-labelledby="dash-title">
+      <div class="container">
+        <div class="head" data-stagger>
+          <h2 id="dash-title" class="split">A report you can act on.</h2>
+          <p class="lead" data-reveal>Made-up data for example.com. Try the tabs and filters.</p>
+        </div>
+        <div class="dash" data-dash data-reveal>
+          <div class="dash__top">
+            <div class="tabs" role="tablist" aria-label="Report views">
+              <button class="tab" type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview">Overview</button>
+              <button class="tab" type="button" role="tab" id="tab-findings" aria-selected="false" aria-controls="panel-findings" tabindex="-1">Findings</button>
+              <button class="tab" type="button" role="tab" id="tab-history" aria-selected="false" aria-controls="panel-history" tabindex="-1">History</button>
+            </div>
+            <p class="dash__meta">Demo data, not a real scan.</p>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" data-panel="overview">
+            <noscript><p class="panel__noscript">The interactive demo needs JavaScript.</p></noscript>
+            <ul class="stats" data-stats></ul>
+            <div class="dash__grid">
+              <div class="cell cell--chart">
+                <div class="cell__head">
+                  <h3 data-chart-title>Open findings by severity</h3>
+                  <div class="seg" role="group" aria-label="Group by">
+                    <button type="button" data-group="severity" aria-pressed="true">Severity</button>
+                    <button type="button" data-group="category" aria-pressed="false">Category</button>
+                  </div>
+                </div>
+                <div data-chart></div>
+              </div>
+              <div class="cell">
+                <h3>Not seen again, and still open</h3>
+                <div data-split></div>
+              </div>
+              <div class="cell">
+                <h3>Newly discovered</h3>
+                <ul class="mini-list" data-new></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-findings" aria-labelledby="tab-findings" data-panel="findings">
+            <div class="filters">
+              <div class="seg" role="group" aria-label="Severity">
+                <button type="button" data-sev="all" aria-pressed="true">All</button>
+                <button type="button" data-sev="critical" aria-pressed="false">Critical</button>
+                <button type="button" data-sev="high" aria-pressed="false">High</button>
+                <button type="button" data-sev="medium" aria-pressed="false">Medium</button>
+                <button type="button" data-sev="low" aria-pressed="false">Low</button>
+              </div>
+              <label>Status
+                <select data-status>
+                  <option value="all">All</option>
+                  <option value="open">Open</option>
+                  <option value="fixed">Not seen again</option>
+                  <option value="new">New</option>
+                </select>
+              </label>
+              <p class="filters__count" data-count aria-live="polite"></p>
+            </div>
+            <table class="table">
+              <thead><tr><th scope="col">Finding</th><th scope="col">Category</th><th scope="col">Severity</th><th scope="col">Status</th></tr></thead>
+              <tbody data-rows></tbody>
+            </table>
+            <button class="btn btn--ghost btn--sm more-row" type="button" data-more hidden>Show all</button>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history" data-panel="history">
+            <div class="hist__top">
+              <div class="seg" role="group" aria-label="Series">
+                <button type="button" data-series="open" aria-pressed="true">Open</button>
+                <button type="button" data-series="new" aria-pressed="false">New</button>
+                <button type="button" data-series="fixed" aria-pressed="false">Not seen again</button>
+              </div>
+              <p class="readout" data-readout aria-live="polite"></p>
+            </div>
+            <div data-line></div>
+            <div class="hist__table" data-hist-table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--slides" id="walkthrough" aria-labelledby="walk-title">
+      <div class="container">
+        <div class="head" data-stagger>
+          <h2 id="walk-title" class="split">Walk through it.</h2>
+          <p class="lead" data-reveal>Five short slides.</p>
+        </div>
+      </div>
+      <div class="deck" data-deck data-reveal>
+        <div class="deck__rail" role="group" aria-roledescription="carousel" aria-label="Walkthrough slides" tabindex="0">
+          <article class="slide" aria-roledescription="slide" aria-label="1 of 5">
+            <div class="slide__text"><h3>Three hand-offs.</h3></div>
+            <div class="slide__body">
+              <ol class="flow">
+                <li><b>Toto</b><span>Routes</span></li>
+                <li><b>Dorothy</b><span>Evidence</span></li>
+                <li><b>Glinda</b><span>A report</span></li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="slide" aria-roledescription="slide" aria-label="2 of 5">
+            <div class="slide__text"><h3>What it looks for.</h3></div>
+            <div class="slide__body">
+              <ul class="kinds">
+                <li><b>Secrets</b><span>Public keys</span></li>
+                <li><b>Access</b><span>Open data</span></li>
+                <li><b>Configuration</b><span>Weak headers</span></li>
+                <li><b>Exposure</b><span>Public files</span></li>
+                <li><b>Transport</b><span>Cookies</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="slide" data-state="before" aria-roledescription="slide" aria-label="3 of 5">
+            <div class="slide__text">
+              <h3>Before and after.</h3>
+              <div class="seg" role="group" aria-label="Show the report">
+                <button type="button" data-ba="before" aria-pressed="true">Before</button>
+                <button type="button" data-ba="after" aria-pressed="false">After</button>
+              </div>
+            </div>
+            <div class="slide__body ba">
+              <div class="ba__view ba__view--before">
+                <p class="ba__status"><span class="sevtag sev--critical"><span class="sevbar"></span>Fix first</span></p>
+                <pre class="codeline"><code>// app.js
+secretKey = "(hidden)"</code></pre>
+              </div>
+              <div class="ba__view ba__view--after">
+                <p class="ba__status"><span class="sevtag"><span class="sevbar"></span>Not seen</span></p>
+                <pre class="codeline"><code>// app.js
+fetch("/api/charge")</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide" aria-roledescription="slide" aria-label="4 of 5">
+            <div class="slide__text">
+              <h3>Between scans.</h3>
+              <p>Open findings per scan. Made-up numbers.</p>
+            </div>
+            <div class="slide__body"><div class="scans" data-scans></div></div>
+          </article>
+
+          <article class="slide" aria-roledescription="slide" aria-label="5 of 5">
+            <div class="slide__text"><h3>The full flow.</h3></div>
+            <div class="slide__body">
+              <ol class="steps">
+                <li><b>Discover</b><span>Toto</span></li>
+                <li><b>Check</b><span>Dorothy</span></li>
+                <li><b>Explain</b><span>Glinda</span></li>
+                <li><b>Fix</b><span>You</span></li>
+                <li><b>Check again</b><span>Next scan</span></li>
+              </ol>
+            </div>
+          </article>
+        </div>
+        <div class="container deck__bar">
+          <div class="deck__dots" role="group" aria-label="Choose a slide">
+            <button type="button" data-dot aria-label="Slide 1"></button>
+            <button type="button" data-dot aria-label="Slide 2"></button>
+            <button type="button" data-dot aria-label="Slide 3"></button>
+            <button type="button" data-dot aria-label="Slide 4"></button>
+            <button type="button" data-dot aria-label="Slide 5"></button>
+          </div>
+          <div class="deck__nav">
+            <button class="btn btn--ghost btn--sm" type="button" data-prev>Previous</button>
+            <button class="btn btn--ghost btn--sm" type="button" data-next>Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--eco" id="ecosystem" aria-labelledby="eco-title">
+      <div class="container">
+        <div class="head" data-stagger>
+          <h2 id="eco-title" class="split">Made for apps built with AI.</h2>
+          <p class="lead" data-reveal>The tools people build with today. Glinda has no partnership with any of them.</p>
+        </div>
+        <ul class="logos" data-reveal>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></svg><span>Cursor</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"/></svg><span>GitHub Copilot</span></li>
+          <li><span>OpenAI</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg><span>Gemini</span></li>
+        </ul>
+        <p class="eco__legal">Product names and logos belong to their owners. Glinda is not affiliated with, endorsed by or integrated with any of them.</p>
+      </div>
+    </section>
+
+    <section class="band band--statement" aria-labelledby="statement">
+      <div class="container">
+        <h2 class="statement split" id="statement">Checks help. They do not replace an audit.</h2>
+      </div>
+    </section>
+
+    <section class="band band--stand" id="stand" aria-labelledby="stand-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="stand-title" class="split">Where it stands.</h2>
+          <p class="lead" data-reveal>A plan, not a commitment.</p>
+        </div>
+        <ul class="stand" data-reveal>
+          <li><h3>Today</h3><p>The concept and the public repositories. Code is not released.</p></li>
+          <li><h3>Next</h3><p>Dorothy’s first passive checks and Toto’s route discovery.</p></li>
+          <li><h3>Later</h3><p>Hosted Glinda: history, scheduling, reports, AI review.</p></li>
+        </ul>
+        <p class="note">Code contributions are not open yet. <a class="link" href="https://github.com/glinda-security/.github/blob/main/CONTRIBUTING.md">Issues and ideas are welcome.</a></p>
+      </div>
+    </section>
+
+    <section class="band band--principles" id="principles" aria-labelledby="principles-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="principles-title" class="split">What it will not do.</h2>
+        </div>
+        <ul class="grid4" data-reveal>
+          <li><h3>No scan without permission.</h3><p>You confirm ownership and scope.</p></li>
+          <li><h3>No server strain.</h3><p>Low request limits, nothing destructive.</p></li>
+          <li><h3>No false certainty.</h3><p>Facts and suspicions stay apart, and only you can confirm a finding.</p></li>
+          <li><h3>No jargon.</h3><p>Written for people who are not experts.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band--join" id="join" aria-labelledby="join-title">
+      <div class="container">
+        <div class="head">
+          <h2 id="join-title" class="split">Tell us what you would act on.</h2>
+        </div>
+        <ul class="ways" data-reveal>
+          <li class="ways__lead">
+            <h3>Write to us.</h3>
+            <p>A few lines are enough.</p>
+            <a class="btn btn--primary btn--lg" href="mailto:contato@glinda.dev?subject=My%20use%20case%20for%20Glinda">Share your use case</a>
+          </li>
+          <li>
+            <h3>Follow the open source work.</h3>
+            <p>Dorothy and Toto are on GitHub.</p>
+            <a class="link" href="https://github.com/glinda-security">Open the organization</a>
+          </li>
+          <li>
+            <h3>Report a security problem.</h3>
+            <p>Found one in Glinda? Tell us privately.</p>
+            <a class="link" href="https://github.com/glinda-security/.github/blob/main/SECURITY.md">Read the policy</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mast">
+    <div class="container">
+      <p class="mast__word" aria-hidden="true">Glinda</p>
+      <nav aria-label="Footer">
+        <ul class="mast__links">
+          <li><a href="https://github.com/glinda-security">GitHub</a></li>
+          <li><a href="toto/index.html">Toto</a></li>
+          <li><a href="dorothy/index.html">Dorothy</a></li>
+          <li><a href="https://github.com/glinda-security/.github/blob/main/SECURITY.md">Security policy</a></li>
+          <li><a href="mailto:contato@glinda.dev">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="mast__legal">
+        <p>Early concept. Dorothy and Toto are licensed under AGPL-3.0.</p>
+        <p>Copyright 2026 vitinh0z.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+  document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  <script>
+    (() => {
+      const menu = document.getElementById('jump-menu');
+      if (menu && typeof menu.showPopover === 'function') {
+        const toggle = () => {
+          if (menu.matches(':popover-open')) { menu.hidePopover(); return; }
+          menu.showPopover();
+          const first = menu.querySelector('a');
+          if (first) first.focus();
+        };
+        document.addEventListener('keydown', (e) => {
+          const el = document.activeElement;
+          const typing = el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable);
+          if (typing || e.altKey) return;
+          if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); toggle(); }
+        });
+        menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.hidePopover(); });
+      }
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        const source = document.querySelector(btn.dataset.copy);
+        const help = btn.parentElement.querySelector('[aria-live]');
+        if (!source || !help) return;
+        btn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(source.textContent.trim());
+            help.textContent = 'Copied to your clipboard.';
+          } catch (err) {
+            help.textContent = 'Could not copy. Select the text and copy it.';
+          }
+        });
+      });
+    })();
+  </script>
+  <script src="demo.js" defer></script>
+</body>
+</html>
